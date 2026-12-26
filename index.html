@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Site oficial do aplicativo Caderno de Oração. Organize pedidos, diário espiritual, lembretes, estatísticas, áudios, fotos e backups." />
+  <meta name="description" content="Conheça o Caderno de Oração, aplicativo grátis para organizar pedidos, diário espiritual, lembretes e testemunhos." />
   <meta name="author" content="Alexandre Eluf" />
   <meta name="theme-color" content="#071a33" />
   <meta property="og:title" content="Caderno de Oração" />
@@ -19,482 +18,137 @@
 
   <style>
     :root {
-      --navy: #071a33;
-      --navy-2: #0d2a4d;
-      --gold: #d4a537;
-      --gold-light: #f1d28a;
-      --cream: #fffaf0;
-      --white: #ffffff;
-      --text: #1d2a38;
-      --muted: #66788a;
-      --border: rgba(7, 26, 51, 0.12);
-      --shadow: 0 20px 60px rgba(7, 26, 51, 0.16);
-      --radius: 24px;
-      --max: 1180px;
+      --navy: #071a33; --navy-2: #0d2a4d; --gold: #d4a537;
+      --gold-light: #f1d28a; --cream: #fffaf0; --white: #ffffff;
+      --text: #1d2a38; --muted: #66788a;
+      --border: rgba(7, 26, 51, 0.12); --shadow: 0 20px 60px rgba(7, 26, 51, 0.16);
+      --radius: 24px; --max: 1180px;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Inter", sans-serif;
-      color: var(--text);
-      background: var(--cream);
-      line-height: 1.6;
-    }
-
-    img { max-width: 100%; display: block; }
+    body { margin: 0; font-family: "Inter", sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; }
+    img, video { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(calc(100% - 32px), var(--max));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 26, 51, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .nav {
-      min-height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: white;
-      font-weight: 800;
-    }
-
-    .brand img {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid rgba(212,165,55,.6);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      color: rgba(255,255,255,.86);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover { color: var(--gold-light); }
-
-    .nav-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: .2s ease;
-    }
-
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(7, 26, 51, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; font-weight: 800; flex-shrink: 0; }
+    .brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(212,165,55,.6); }
+    .nav-links { display: flex; align-items: center; gap: 18px; color: rgba(255,255,255,.86); font-size: 13px; font-weight: 600; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--gold-light); }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .language-switch { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; }
+    .language-switch button { border: 0; background: transparent; color: rgba(255,255,255,.8); font: inherit; font-size: 12px; font-weight: 800; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
+    .nav-download { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 12px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); font-size: 13px; font-weight: 800; white-space: nowrap; transition: .2s ease; }
     .nav-download:hover { transform: translateY(-2px); }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(212,165,55,.20), transparent 28%),
-        radial-gradient(circle at 90% 10%, rgba(255,255,255,.08), transparent 25%),
-        linear-gradient(135deg, var(--navy), var(--navy-2));
-      color: white;
-      padding: 96px 0 84px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -15% -40% 45%;
-      height: 420px;
-      background: radial-gradient(circle, rgba(212,165,55,.20), transparent 65%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 56px;
-    }
-
-    .eyebrow {
-      color: var(--gold-light);
-      text-transform: uppercase;
-      letter-spacing: .18em;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    h1, h2, h3 {
-      margin-top: 0;
-      line-height: 1.15;
-    }
-
-    h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(44px, 7vw, 78px);
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 20px;
-      color: rgba(255,255,255,.82);
-      max-width: 660px;
-      margin: 0 0 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .download-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    /* CORREÇÃO 1: posição correta ao clicar em Baixar grátis */
-    #downloads {
-      scroll-margin-top: 74px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 0 22px;
-      border-radius: 14px;
-      font-weight: 800;
-      transition: .2s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy);
-      box-shadow: 0 12px 30px rgba(212,165,55,.25);
-    }
-
+    .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 10% 20%, rgba(212,165,55,.20), transparent 28%), radial-gradient(circle at 90% 10%, rgba(255,255,255,.08), transparent 25%), linear-gradient(135deg, var(--navy), var(--navy-2)); color: white; padding: 96px 0 84px; }
+    .hero::after { content: ""; position: absolute; inset: auto -15% -40% 45%; height: 420px; background: radial-gradient(circle, rgba(212,165,55,.20), transparent 65%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; }
+    .eyebrow { color: var(--gold-light); text-transform: uppercase; letter-spacing: .18em; font-size: 13px; font-weight: 800; margin-bottom: 16px; }
+    h1, h2, h3 { margin-top: 0; line-height: 1.15; }
+    h1 { font-family: "Playfair Display", serif; font-size: clamp(44px, 7vw, 78px); margin-bottom: 20px; }
+    .hero p { font-size: 20px; color: rgba(255,255,255,.82); max-width: 660px; margin: 0 0 24px; }
+    .hero-actions, .download-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .download-actions .btn { flex: 1 1 260px; min-width: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 14px; font-weight: 800; transition: .2s ease; border: 1px solid transparent; text-align: center; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--navy); box-shadow: 0 12px 30px rgba(212,165,55,.25); }
     .btn-primary:hover { transform: translateY(-2px); }
-
-    .download-actions .btn {
-      flex: 1 1 260px;
-      min-width: 0;
-    }
-
-    .btn-outline {
-      color: white;
-      border-color: rgba(255,255,255,.25);
-      background: rgba(255,255,255,.04);
-    }
-
-    .download-note {
-      display: inline-block;
-      margin: 0 0 16px;
-      padding: 7px 14px;
-      border: 1px solid rgba(241,210,138,.55);
-      border-radius: 999px;
-      color: var(--gold-light);
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: .02em;
-    }
-
-    .hero-card {
-      position: relative;
-      z-index: 1;
-      padding: 14px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow: var(--shadow);
-    }
-
-    /* CORREÇÃO 2: mostrar o banner inteiro */
-    .hero-card img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: auto;
-      object-fit: contain;
-      border-radius: 20px;
-      background: #0a2442;
-    }
-
+    .btn-outline { color: white; border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.04); }
+    .download-note { display: inline-block; margin: 0 0 16px; padding: 9px 16px; border: 1px solid rgba(241,210,138,.65); border-radius: 999px; color: var(--gold-light); font-size: 16px; font-weight: 800; letter-spacing: .02em; }
+    .hero-card { position: relative; z-index: 1; padding: 14px; border-radius: 30px; background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.18); box-shadow: var(--shadow); }
+    .hero-card img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: 20px; background: #0a2442; }
     section { padding: 88px 0; }
-
-    .section-head {
-      max-width: 720px;
-      margin: 0 auto 46px;
-      text-align: center;
-    }
-
-    .section-head h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(34px, 5vw, 52px);
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 18px;
-      margin: 0;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .feature {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(7,26,51,.06);
-    }
-
-    .feature-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-size: 25px;
-      background: rgba(212,165,55,.15);
-      margin-bottom: 18px;
-    }
-
-    .feature h3 {
-      font-size: 20px;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .showcase {
-      background: white;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .screens {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-      align-items: end;
-    }
-
-    .screen {
-      overflow: hidden;
-      border-radius: 22px;
-      background: #f0f4f7;
-      border: 1px solid var(--border);
-      box-shadow: 0 16px 40px rgba(7,26,51,.10);
-    }
-
-    .screen img {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-    }
-
-    .screen-caption {
-      padding: 13px 12px 15px;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
-      text-align: center;
-      background: white;
-    }
-
-    .mission-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 54px;
-      align-items: center;
-    }
-
-    .mission-card {
-      min-height: 380px;
-      border-radius: 32px;
-      background:
-        linear-gradient(rgba(7,26,51,.45), rgba(7,26,51,.82)),
-        url("assets/banner.png") center/cover no-repeat;
-      box-shadow: var(--shadow);
-    }
-
-    .mission-copy h2 {
-      font-family: "Playfair Display", serif;
-      color: var(--navy);
-      font-size: clamp(34px, 5vw, 52px);
-      margin-bottom: 18px;
-    }
-
-    .mission-copy p {
-      font-size: 18px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .highlight {
-      padding: 18px 20px;
-      border-left: 4px solid var(--gold);
-      background: rgba(212,165,55,.10);
-      border-radius: 0 16px 16px 0;
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .faq {
-      max-width: 840px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    details {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    details p {
-      color: var(--muted);
-      margin: 12px 0 0;
-    }
-
-    .cta {
-      padding: 70px 0;
-      color: white;
-      background: linear-gradient(135deg, var(--navy-2), var(--navy));
-      text-align: center;
-    }
-
-    .cta h2 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(34px, 5vw, 52px);
-      margin-bottom: 14px;
-    }
-
-    .cta p {
-      color: rgba(255,255,255,.78);
-      font-size: 18px;
-      margin: 0 auto 26px;
-      max-width: 700px;
-    }
-
-    footer {
-      background: #041224;
-      color: rgba(255,255,255,.72);
-      padding: 34px 0;
-      font-size: 14px;
-    }
-
-    .footer-grid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover { color: var(--gold-light); }
-
-    @media (max-width: 960px) {
-      .hero-grid, .mission-grid { grid-template-columns: 1fr; }
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .screens { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-      .hero { padding-top: 72px; }
-    }
-
+    .section-head { max-width: 720px; margin: 0 auto 46px; text-align: center; }
+    .section-head h2 { font-family: "Playfair Display", serif; font-size: clamp(34px, 5vw, 52px); color: var(--navy); margin-bottom: 16px; }
+    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+    .how-it-works { background: #fff; border-bottom: 1px solid var(--border); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step { padding: 24px; background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+    .step-number { width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 19px; }
+    .step p { margin: 0; color: var(--navy); font-weight: 700; }
+    .video-section { background: var(--cream); }
+    .video-frame { width: min(100%, 380px); margin: 0 auto; padding: 10px; border-radius: 28px; background: linear-gradient(145deg, rgba(7,26,51,.12), rgba(212,165,55,.18)); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .video-frame video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 20px; background: #071a33; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: 0 10px 30px rgba(7,26,51,.06); }
+    .feature-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 25px; background: rgba(212,165,55,.15); margin-bottom: 18px; }
+    .feature h3 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+    .feature p { margin: 0; color: var(--muted); }
+    .showcase { background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .screens { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: end; }
+    .screen { overflow: hidden; border-radius: 22px; background: #f0f4f7; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(7,26,51,.10); }
+    .screen img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+    .screen-caption { padding: 14px 12px 16px; color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.4; text-align: center; background: white; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+    .mission-card { min-height: 380px; border-radius: 32px; background: linear-gradient(rgba(7,26,51,.45), rgba(7,26,51,.82)), url("assets/banner.png") center/cover no-repeat; box-shadow: var(--shadow); }
+    .mission-copy h2 { font-family: "Playfair Display", serif; color: var(--navy); font-size: clamp(34px, 5vw, 52px); margin-bottom: 18px; }
+    .mission-copy p { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+    .highlight { padding: 18px 20px; border-left: 4px solid var(--gold); background: rgba(212,165,55,.10); border-radius: 0 16px 16px 0; color: var(--navy); font-weight: 700; }
+    .faq { max-width: 840px; margin: 0 auto; display: grid; gap: 14px; }
+    details { background: white; border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+    summary { cursor: pointer; font-weight: 800; color: var(--navy); }
+    details p { color: var(--muted); margin: 12px 0 0; }
+    .cta { padding: 70px 0; color: white; background: linear-gradient(135deg, var(--navy-2), var(--navy)); text-align: center; }
+    .cta h2 { font-family: "Playfair Display", serif; font-size: clamp(34px, 5vw, 52px); margin-bottom: 14px; }
+    .cta p { color: rgba(255,255,255,.78); font-size: 18px; margin: 0 auto 26px; max-width: 700px; }
+    .cta .download-actions { max-width: 760px; margin: 0 auto; }
+    .share-wrap { margin-top: 14px; }
+    .share-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: white; font-weight: 800; cursor: pointer; }
+    .share-button:hover { background: rgba(255,255,255,.16); }
+    .share-button.dark { color: var(--navy); border-color: var(--border); background: white; }
+    .share-button.dark:hover { background: var(--gold-light); }
+    footer { background: #041224; color: rgba(255,255,255,.72); padding: 34px 0; font-size: 14px; }
+    .footer-grid { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 1100px) { .nav-links { gap: 12px; font-size: 12px; } .nav { gap: 10px; } .nav-right { gap: 7px; } }
+    @media (max-width: 960px) { .hero-grid, .mission-grid { grid-template-columns: 1fr; } .features { grid-template-columns: repeat(2, 1fr); } .screens { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } .hero { padding-top: 72px; } .steps { gap: 14px; } }
     @media (max-width: 640px) {
       section { padding: 68px 0; }
-      .features, .screens { grid-template-columns: 1fr; }
-
-      .hero-actions,
-      .download-actions {
-        flex-direction: column;
-      }
-
-      .btn { width: 100%; }
-      .download-actions .btn { flex-basis: auto; }
-
-      .nav { gap: 12px; }
-      .nav-download { flex-shrink: 0; }
-
+      .features, .screens, .steps { grid-template-columns: 1fr; }
+      .hero-actions, .download-actions { flex-direction: column; }
+      .btn, .download-actions .btn { width: 100%; flex-basis: auto; min-height: 58px; }
+      .nav { min-height: 66px; gap: 7px; }
+      .brand { gap: 7px; font-size: 12px; }
+      .brand img { width: 38px; height: 38px; }
+      .nav-right { gap: 6px; }
+      .language-switch { gap: 1px; padding: 3px; }
+      .language-switch button { font-size: 11px; padding: 7px 6px; }
+      .nav-download { min-height: 38px; padding: 0 9px; font-size: 11px; }
       .hero p { font-size: 18px; }
+      .download-note { font-size: 18px; padding: 11px 17px; }
+      .screen-caption { font-size: 17px; }
+      .video-frame { width: min(100%, 360px); padding: 7px; }
       .mission-card { min-height: 260px; }
+      .footer-links { gap: 12px; }
     }
+    @media (max-width: 420px) { .brand span { display: none; } .nav-download { font-size: 10px; padding: 0 7px; } .language-switch button { padding: 7px 5px; } }
   </style>
 </head>
-
 <body>
   <header class="topbar">
     <div class="container nav">
       <a href="#inicio" class="brand">
-        <img src="assets/icon.png" alt="Ícone do Caderno de Oração">
-        <span>Caderno de Oração</span>
+        <img src="assets/icon.png" alt="Caderno de Oração" data-i18n-alt="brandAlt" />
+        <span data-i18n="brandName">Caderno de Oração</span>
       </a>
-
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#recursos">Recursos</a>
-        <a href="#telas">Telas</a>
-        <a href="#missao">Nossa missão</a>
-        <a href="#faq">Dúvidas</a>
-        <a href="privacidade.html">Privacidade</a>
-        <a href="contato.html">Contato</a>
+      <nav class="nav-links" aria-label="Navegação principal" data-i18n-aria-label="navAria">
+        <a href="#recursos" data-i18n="menuFeatures">Recursos</a>
+        <a href="#telas" data-i18n="menuScreens">Telas</a>
+        <a href="#missao" data-i18n="menuMission">Nossa missão</a>
+        <a href="#faq" data-i18n="menuFaq">Dúvidas</a>
+        <a href="privacidade.html" data-i18n="menuPrivacy">Privacidade</a>
+        <a href="termos.html" data-i18n="menuTerms">Termos</a>
+        <a href="contato.html" data-i18n="menuContact">Contato</a>
       </nav>
-
-     <a class="nav-download" href="#inicio">Baixar grátis</a>
+      <div class="nav-right">
+        <div class="language-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="langAria">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="nav-download" href="#inicio" data-i18n="menuDownload">Baixar grátis</a>
+      </div>
     </div>
   </header>
 
@@ -502,239 +156,213 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Fé, cuidado e esperança</div>
-
-          <h1>Organize sua vida de oração todos os dias.</h1>
-
-          <p>Cadastre pedidos, acompanhe respostas, registre testemunhos, grave áudios, adicione fotos e fortaleça sua caminhada espiritual em um único aplicativo.</p>
-
-          <div class="download-note">Grátis para Android e iPhone</div>
-
-          <div class="hero-actions download-actions" id="downloads">
-            <a class="btn btn-primary"
-               href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree"
-               target="_blank" rel="noopener"
-               aria-label="Baixar o Caderno de Oração no Android pela Google Play">
-              Baixar no Android (Google Play)
-            </a>
-
-            <a class="btn btn-primary"
-               href="https://apps.apple.com/us/app/caderno-de-oração/id6808988094"
-               target="_blank" rel="noopener"
-               aria-label="Baixar o Caderno de Oração no iPhone pela App Store">
-              Baixar no iPhone (App Store)
-            </a>
-
-            <a class="btn btn-outline" href="#recursos">
-              Conhecer recursos
-            </a>
+          <div class="eyebrow" data-i18n="eyebrow">Fé, cuidado e esperança</div>
+          <h1 data-i18n="heroTitle">Organize sua vida de oração todos os dias.</h1>
+          <p data-i18n="heroText">Cadastre pedidos, acompanhe respostas, registre testemunhos, grave áudios, adicione fotos e fortaleça sua caminhada espiritual em um único aplicativo.</p>
+          <div class="download-note" data-i18n="freeBadge">Grátis para Android e iPhone</div>
+          <div class="hero-actions download-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree" target="_blank" rel="noopener" data-i18n="androidButton">Baixar no Android (Google Play)</a>
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/caderno-de-oração/id6808988094" target="_blank" rel="noopener" data-i18n="iosButton">Baixar no iPhone (App Store)</a>
           </div>
+          <div class="share-wrap"><a class="share-button" id="shareTop" href="https://wa.me/?text=Conhe%C3%A7a%20o%20Caderno%20de%20Ora%C3%A7%C3%A3o%2C%20um%20aplicativo%20gr%C3%A1tis%20para%20organizar%20sua%20vida%20de%20ora%C3%A7%C3%A3o%2C%20para%20Android%20e%20iPhone%3A%20https%3A%2F%2Faleeluf.github.io%2Fcadernodeoracao%2F" target="_blank" rel="noopener" data-i18n="shareButton">Compartilhar com alguém</a></div>
         </div>
+        <div class="hero-card"><img src="assets/banner.png" alt="Caderno de Oração app banner" data-i18n-alt="heroImageAlt" /></div>
+      </div>
+    </section>
 
-        <div class="hero-card">
-          <img src="assets/banner.png" alt="Banner do aplicativo Caderno de Oração" />
+    <section class="how-it-works" id="passos">
+      <div class="container">
+        <div class="section-head"><h2 data-i18n="stepsTitle">Como funciona em 3 passos</h2><p data-i18n="stepsSubtitle">Comece sua rotina de oração de forma simples.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-number">1</div><p data-i18n="step1">Baixe grátis no Android ou iPhone</p></article>
+          <article class="step"><div class="step-number">2</div><p data-i18n="step2">Cadastre seus pedidos de oração</p></article>
+          <article class="step"><div class="step-number">3</div><p data-i18n="step3">Acompanhe as respostas e registre os testemunhos</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section" id="video">
+      <div class="container">
+        <div class="section-head"><h2 data-i18n="videoTitle">Conheça o Caderno de Oração em vídeo</h2><p data-i18n="videoSubtitle">Veja uma apresentação rápida do aplicativo.</p></div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="assets/video-capa.jpg" aria-label="Vídeo de apresentação do Caderno de Oração" data-i18n-aria-label="videoAlt">
+            <source src="assets/caderno-oracao-video.mp4" type="video/mp4" />
+            <span data-i18n="videoFallback">Seu navegador não consegue reproduzir este vídeo.</span>
+          </video>
         </div>
       </div>
     </section>
 
     <section id="recursos">
       <div class="container">
-        <div class="section-head">
-          <h2>Tudo o que você precisa para cuidar da sua rotina de oração</h2>
-          <p>Recursos simples, completos e pensados para uso pessoal, grupos, igrejas e ministérios.</p>
-        </div>
-
+        <div class="section-head"><h2 data-i18n="featuresTitle">Tudo o que você precisa para cuidar da sua rotina de oração</h2><p data-i18n="featuresSubtitle">Recursos simples, completos e pensados para uso pessoal, grupos, igrejas e ministérios.</p></div>
         <div class="features">
-          <article class="feature">
-            <div class="feature-icon">🙏</div>
-            <h3>Pedidos de oração</h3>
-            <p>Cadastre pedidos ilimitados com nome, telefone, categoria, foto, áudio e anotações.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">📖</div>
-            <h3>Diário espiritual</h3>
-            <p>Registre reflexões, gratidão, estudos e testemunhos importantes da sua caminhada.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">🔔</div>
-            <h3>Lembretes personalizados</h3>
-            <p>Escolha os dias da semana e o melhor horário para manter sua rotina de oração.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">📊</div>
-            <h3>Estatísticas detalhadas</h3>
-            <p>Acompanhe pedidos urgentes, respondidos, em oração e organizados por categoria.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">💾</div>
-            <h3>Backup e exportação</h3>
-            <p>Crie backups e exporte informações em PDF e Excel quando precisar.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">🌎</div>
-            <h3>Multidiomas</h3>
-            <p>Use o aplicativo em Português, Inglês ou Espanhol com troca instantânea.</p>
-          </article>
+          <article class="feature"><div class="feature-icon">🙏</div><h3 data-i18n="feature1Title">Pedidos de oração</h3><p data-i18n="feature1Text">Cadastre pedidos ilimitados com nome, telefone, categoria, foto, áudio e anotações.</p></article>
+          <article class="feature"><div class="feature-icon">📖</div><h3 data-i18n="feature2Title">Diário espiritual</h3><p data-i18n="feature2Text">Registre reflexões, gratidão, estudos e testemunhos importantes da sua caminhada.</p></article>
+          <article class="feature"><div class="feature-icon">🔔</div><h3 data-i18n="feature3Title">Lembretes personalizados</h3><p data-i18n="feature3Text">Escolha os dias da semana e o melhor horário para manter sua rotina de oração.</p></article>
+          <article class="feature"><div class="feature-icon">📊</div><h3 data-i18n="feature4Title">Estatísticas detalhadas</h3><p data-i18n="feature4Text">Acompanhe pedidos urgentes, respondidos, em oração e organizados por categoria.</p></article>
+          <article class="feature"><div class="feature-icon">💾</div><h3 data-i18n="feature5Title">Backup e exportação</h3><p data-i18n="feature5Text">Crie backups e exporte informações em PDF e Excel quando precisar.</p></article>
+          <article class="feature"><div class="feature-icon">🌎</div><h3 data-i18n="feature6Title">Multidiomas</h3><p data-i18n="feature6Text">Use o aplicativo em Português, Inglês ou Espanhol com troca instantânea.</p></article>
         </div>
       </div>
     </section>
 
     <section class="showcase" id="telas">
       <div class="container">
-        <div class="section-head">
-          <h2>Conheça o aplicativo</h2>
-          <p>Uma interface acolhedora, organizada e fácil de usar.</p>
-        </div>
-
+        <div class="section-head"><h2 data-i18n="screensTitle">Conheça o aplicativo</h2><p data-i18n="screensSubtitle">Uma interface acolhedora, organizada e fácil de usar.</p></div>
         <div class="screens">
-          <div class="screen">
-            <img src="assets/screenshot1.png" alt="Tela inicial do Caderno de Oração" />
-            <div class="screen-caption">Tela inicial com o devocional do dia</div>
-          </div>
-
-          <div class="screen">
-            <!-- CORREÇÃO 3: texto alternativo e legenda -->
-            <img src="assets/screenshot2.png" alt="Diário espiritual e testemunhos" />
-            <div class="screen-caption">Diário espiritual e testemunhos</div>
-          </div>
-
-          <div class="screen">
-            <img src="assets/screenshot3.png" alt="Lembretes de oração" />
-            <div class="screen-caption">Lembretes para orar</div>
-          </div>
-
-          <div class="screen">
-            <img src="assets/screenshot4.png" alt="Estatísticas dos pedidos de oração" />
-            <div class="screen-caption">Estatísticas das respostas</div>
-          </div>
-
-          <div class="screen">
-            <img src="assets/screenshot5.png" alt="Perfil e recursos do aplicativo" />
-            <div class="screen-caption">Perfil e backup</div>
-          </div>
+          <div class="screen"><img src="assets/screenshot1.png" alt="Tela inicial do Caderno de Oração" data-i18n-alt="screen1Alt" /><div class="screen-caption" data-i18n="screen1Caption">Tela inicial com o devocional do dia</div></div>
+          <div class="screen"><img src="assets/screenshot2.png" alt="Diário espiritual e testemunhos" data-i18n-alt="screen2Alt" /><div class="screen-caption" data-i18n="screen2Caption">Diário espiritual e testemunhos</div></div>
+          <div class="screen"><img src="assets/screenshot3.png" alt="Lembretes de oração" data-i18n-alt="screen3Alt" /><div class="screen-caption" data-i18n="screen3Caption">Lembretes para orar</div></div>
+          <div class="screen"><img src="assets/screenshot4.png" alt="Estatísticas dos pedidos de oração" data-i18n-alt="screen4Alt" /><div class="screen-caption" data-i18n="screen4Caption">Estatísticas das respostas</div></div>
+          <div class="screen"><img src="assets/screenshot5.png" alt="Perfil e recursos do aplicativo" data-i18n-alt="screen5Alt" /><div class="screen-caption" data-i18n="screen5Caption">Perfil e backup</div></div>
         </div>
       </div>
     </section>
 
     <section id="missao">
       <div class="container mission-grid">
-        <div class="mission-card" role="img" aria-label="Identidade visual do Caderno de Oração"></div>
-
+        <div class="mission-card" role="img" aria-label="Identidade visual do Caderno de Oração" data-i18n-aria-label="missionImageAlt"></div>
         <div class="mission-copy">
-          <div class="eyebrow" style="color: var(--gold);">Nossa missão</div>
-
-          <h2>Preservar orações, histórias e testemunhos.</h2>
-
-          <p>Acreditamos que uma vida de oração organizada fortalece a fé, aproxima pessoas de Deus e preserva momentos que não devem ser esquecidos.</p>
-
-          <p>O Caderno de Oração nasceu para ser uma ferramenta simples, acolhedora e segura, ajudando cada pessoa a acompanhar sua caminhada espiritual todos os dias.</p>
-
-          <div class="highlight">Ore. Confie. Deus ouve. Milagres acontecem.</div>
+          <div class="eyebrow" style="color: var(--gold);" data-i18n="missionEyebrow">Nossa missão</div>
+          <h2 data-i18n="missionTitle">Preservar orações, histórias e testemunhos.</h2>
+          <p data-i18n="missionText1">Acreditamos que uma vida de oração organizada fortalece a fé, aproxima pessoas de Deus e preserva momentos que não devem ser esquecidos.</p>
+          <p data-i18n="missionText2">O Caderno de Oração nasceu para ser uma ferramenta simples, acolhedora e segura, ajudando cada pessoa a acompanhar sua caminhada espiritual todos os dias.</p>
+          <div class="highlight" data-i18n="missionHighlight">Ore. Confie. Deus ouve. Milagres acontecem.</div>
         </div>
       </div>
     </section>
 
     <section id="faq">
       <div class="container">
-        <div class="section-head">
-          <h2>Perguntas frequentes</h2>
-          <p>Respostas rápidas para as principais dúvidas.</p>
-        </div>
-
+        <div class="section-head"><h2 data-i18n="faqTitle">Perguntas frequentes</h2><p data-i18n="faqSubtitle">Respostas rápidas para as principais dúvidas.</p></div>
         <div class="faq">
-          <details>
-            <summary>O aplicativo é grátis?</summary>
-            <p>Sim. O download e o uso são gratuitos para Android e iPhone.</p>
-          </details>
-
-          <details>
-            <summary>O aplicativo tem anúncios?</summary>
-            <p>Sim. O aplicativo exibe anúncios para ajudar a se manter gratuito.</p>
-          </details>
-
-          <details>
-            <summary>Preciso criar conta para usar?</summary>
-            <p>Não. É só baixar e começar a usar. Não é necessário cadastro ou login; seus registros ficam armazenados no próprio aparelho.</p>
-          </details>
-
-          <details>
-            <summary>Meus dados ficam seguros?</summary>
-            <p>Os registros permanecem no aparelho e só são exportados, compartilhados ou salvos em backup quando você escolhe fazer isso.</p>
-          </details>
-
-          <details>
-            <summary>O aplicativo funciona sem internet?</summary>
-            <p>Sim. Os principais recursos funcionam offline, incluindo pedidos, diário, estatísticas e organização dos dados.</p>
-          </details>
-
-          <details>
-            <summary>Posso fazer backup?</summary>
-            <p>Sim. O aplicativo permite criar backup e restaurar seus dados posteriormente.</p>
-          </details>
-
-          <details>
-            <summary>É possível exportar os dados?</summary>
-            <p>Sim. Você pode exportar informações em PDF e Excel diretamente pelo aplicativo.</p>
-          </details>
-
-          <details>
-            <summary>Quais idiomas estão disponíveis?</summary>
-            <p>Português, Inglês e Espanhol.</p>
-          </details>
+          <details><summary data-i18n="faq1Q">O aplicativo é grátis?</summary><p data-i18n="faq1A">Sim. O download e o uso são gratuitos para Android e iPhone.</p></details>
+          <details><summary data-i18n="faq2Q">O aplicativo tem anúncios?</summary><p data-i18n="faq2A">Sim. O aplicativo exibe anúncios para ajudar a se manter gratuito.</p></details>
+          <details><summary data-i18n="faq3Q">Preciso criar conta para usar?</summary><p data-i18n="faq3A">Não. É só baixar e começar a usar. Não é necessário cadastro ou login; seus registros ficam armazenados no próprio aparelho.</p></details>
+          <details><summary data-i18n="faq4Q">Meus dados ficam seguros?</summary><p data-i18n="faq4A">Os registros permanecem no aparelho e só são exportados, compartilhados ou salvos em backup quando você escolhe fazer isso.</p></details>
+          <details><summary data-i18n="faq5Q">O aplicativo funciona sem internet?</summary><p data-i18n="faq5A">Sim. Os principais recursos funcionam offline, incluindo pedidos, diário, estatísticas e organização dos dados.</p></details>
+          <details><summary data-i18n="faq6Q">Posso fazer backup?</summary><p data-i18n="faq6A">Sim. O aplicativo permite criar backup e restaurar seus dados posteriormente.</p></details>
+          <details><summary data-i18n="faq7Q">É possível exportar os dados?</summary><p data-i18n="faq7A">Sim. Você pode exportar informações em PDF e Excel diretamente pelo aplicativo.</p></details>
+          <details><summary data-i18n="faq8Q">Quais idiomas estão disponíveis?</summary><p data-i18n="faq8A">Português, Inglês e Espanhol.</p></details>
         </div>
       </div>
     </section>
 
     <section class="cta">
       <div class="container">
-        <h2>Baixe grátis e leve sua rotina de oração com você.</h2>
-
-        <p>O Caderno de Oração foi criado para ajudar você a cuidar de cada pedido com mais organização, constância e fé.</p>
-
+        <h2 data-i18n="ctaTitle">Baixe grátis e leve sua rotina de oração com você.</h2>
+        <p data-i18n="ctaText">O Caderno de Oração foi criado para ajudar você a cuidar de cada pedido com mais organização, constância e fé.</p>
         <div class="hero-actions download-actions">
-          <a class="btn btn-primary"
-             href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree"
-             target="_blank" rel="noopener"
-             aria-label="Baixar o Caderno de Oração no Android pela Google Play">
-            Baixar no Android (Google Play)
-          </a>
-
-          <a class="btn btn-primary"
-             href="https://apps.apple.com/us/app/caderno-de-oração/id6808988094"
-             target="_blank" rel="noopener"
-             aria-label="Baixar o Caderno de Oração no iPhone pela App Store">
-            Baixar no iPhone (App Store)
-          </a>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree" target="_blank" rel="noopener" data-i18n="androidButton">Baixar no Android (Google Play)</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/caderno-de-oração/id6808988094" target="_blank" rel="noopener" data-i18n="iosButton">Baixar no iPhone (App Store)</a>
         </div>
+        <div class="share-wrap"><a class="share-button" id="shareBottom" href="https://wa.me/?text=Conhe%C3%A7a%20o%20Caderno%20de%20Ora%C3%A7%C3%A3o%2C%20um%20aplicativo%20gr%C3%A1tis%20para%20organizar%20sua%20vida%20de%20ora%C3%A7%C3%A3o%2C%20para%20Android%20e%20iPhone%3A%20https%3A%2F%2Faleeluf.github.io%2Fcadernodeoracao%2F" target="_blank" rel="noopener" data-i18n="shareButton">Compartilhar com alguém</a></div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-grid">
-      <div>© 2026 Alexandre Eluf. Todos os direitos reservados.</div>
-
+      <div data-i18n="copyright">© 2026 Alexandre Eluf. Todos os direitos reservados.</div>
       <div class="footer-links">
-        <a href="privacidade.html">Política de Privacidade</a>
-        <a href="termos.html">Termos de Uso</a>
-        <a href="contato.html">Contato</a>
-
-        <a href="https://www.instagram.com/cadernodeoracao.app"
-           target="_blank" rel="noopener">
-          @cadernodeoracao.app no Instagram
-        </a>
-
-        <a href="https://www.tiktok.com/@cadernodeoracao.app"
-           target="_blank" rel="noopener">
-          @cadernodeoracao.app no TikTok
-        </a>
+        <a href="privacidade.html" data-i18n="footerPrivacy">Política de Privacidade</a>
+        <a href="termos.html" data-i18n="footerTerms">Termos de Uso</a>
+        <a href="contato.html" data-i18n="footerContact">Contato</a>
+        <a href="https://www.instagram.com/cadernodeoracao.app" target="_blank" rel="noopener" data-i18n="footerInstagram">@cadernodeoracao.app no Instagram</a>
+        <a href="https://www.tiktok.com/@cadernodeoracao.app" target="_blank" rel="noopener" data-i18n="footerTikTok">@cadernodeoracao.app no TikTok</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      pt: {
+        title: "Caderno de Oração",
+        description: "Conheça o Caderno de Oração, aplicativo grátis para organizar pedidos, diário espiritual, lembretes e testemunhos.",
+        brandName: "Caderno de Oração", navAria: "Navegação principal", langAria: "Selecionar idioma", videoFallback: "Seu navegador não consegue reproduzir este vídeo.", brandAlt: "Caderno de Oração", menuFeatures: "Recursos", menuScreens: "Telas", menuMission: "Nossa missão", menuFaq: "Dúvidas", menuPrivacy: "Privacidade", menuTerms: "Termos", menuContact: "Contato", menuDownload: "Baixar grátis",
+        eyebrow: "Fé, cuidado e esperança", heroTitle: "Organize sua vida de oração todos os dias.", heroText: "Cadastre pedidos, acompanhe respostas, registre testemunhos, grave áudios, adicione fotos e fortaleça sua caminhada espiritual em um único aplicativo.", freeBadge: "Grátis para Android e iPhone", androidButton: "Baixar no Android (Google Play)", iosButton: "Baixar no iPhone (App Store)", shareButton: "Compartilhar com alguém", heroImageAlt: "Banner do aplicativo Caderno de Oração",
+        stepsTitle: "Como funciona em 3 passos", stepsSubtitle: "Comece sua rotina de oração de forma simples.", step1: "Baixe grátis no Android ou iPhone", step2: "Cadastre seus pedidos de oração", step3: "Acompanhe as respostas e registre os testemunhos",
+        videoTitle: "Conheça o Caderno de Oração em vídeo", videoSubtitle: "Veja uma apresentação rápida do aplicativo.", videoAlt: "Vídeo de apresentação do Caderno de Oração",
+        featuresTitle: "Tudo o que você precisa para cuidar da sua rotina de oração", featuresSubtitle: "Recursos simples, completos e pensados para uso pessoal, grupos, igrejas e ministérios.", feature1Title: "Pedidos de oração", feature1Text: "Cadastre pedidos ilimitados com nome, telefone, categoria, foto, áudio e anotações.", feature2Title: "Diário espiritual", feature2Text: "Registre reflexões, gratidão, estudos e testemunhos importantes da sua caminhada.", feature3Title: "Lembretes personalizados", feature3Text: "Escolha os dias da semana e o melhor horário para manter sua rotina de oração.", feature4Title: "Estatísticas detalhadas", feature4Text: "Acompanhe pedidos urgentes, respondidos, em oração e organizados por categoria.", feature5Title: "Backup e exportação", feature5Text: "Crie backups e exporte informações em PDF e Excel quando precisar.", feature6Title: "Multidiomas", feature6Text: "Use o aplicativo em Português, Inglês ou Espanhol com troca instantânea.",
+        screensTitle: "Conheça o aplicativo", screensSubtitle: "Uma interface acolhedora, organizada e fácil de usar.", screen1Alt: "Tela inicial do Caderno de Oração", screen1Caption: "Tela inicial com o devocional do dia", screen2Alt: "Diário espiritual e testemunhos", screen2Caption: "Diário espiritual e testemunhos", screen3Alt: "Lembretes de oração", screen3Caption: "Lembretes para orar", screen4Alt: "Estatísticas dos pedidos de oração", screen4Caption: "Estatísticas das respostas", screen5Alt: "Perfil e recursos do aplicativo", screen5Caption: "Perfil e backup",
+        missionImageAlt: "Identidade visual do Caderno de Oração", missionEyebrow: "Nossa missão", missionTitle: "Preservar orações, histórias e testemunhos.", missionText1: "Acreditamos que uma vida de oração organizada fortalece a fé, aproxima pessoas de Deus e preserva momentos que não devem ser esquecidos.", missionText2: "O Caderno de Oração nasceu para ser uma ferramenta simples, acolhedora e segura, ajudando cada pessoa a acompanhar sua caminhada espiritual todos os dias.", missionHighlight: "Ore. Confie. Deus ouve. Milagres acontecem.",
+        faqTitle: "Perguntas frequentes", faqSubtitle: "Respostas rápidas para as principais dúvidas.", faq1Q: "O aplicativo é grátis?", faq1A: "Sim. O download e o uso são gratuitos para Android e iPhone.", faq2Q: "O aplicativo tem anúncios?", faq2A: "Sim. O aplicativo exibe anúncios para ajudar a se manter gratuito.", faq3Q: "Preciso criar conta para usar?", faq3A: "Não. É só baixar e começar a usar. Não é necessário cadastro ou login; seus registros ficam armazenados no próprio aparelho.", faq4Q: "Meus dados ficam seguros?", faq4A: "Os registros permanecem no aparelho e só são exportados, compartilhados ou salvos em backup quando você escolhe fazer isso.", faq5Q: "O aplicativo funciona sem internet?", faq5A: "Sim. Os principais recursos funcionam offline, incluindo pedidos, diário, estatísticas e organização dos dados.", faq6Q: "Posso fazer backup?", faq6A: "Sim. O aplicativo permite criar backup e restaurar seus dados posteriormente.", faq7Q: "É possível exportar os dados?", faq7A: "Sim. Você pode exportar informações em PDF e Excel diretamente pelo aplicativo.", faq8Q: "Quais idiomas estão disponíveis?", faq8A: "Português, Inglês e Espanhol.",
+        ctaTitle: "Baixe grátis e leve sua rotina de oração com você.", ctaText: "O Caderno de Oração foi criado para ajudar você a cuidar de cada pedido com mais organização, constância e fé.", copyright: "© 2026 Alexandre Eluf. Todos os direitos reservados.", footerPrivacy: "Política de Privacidade", footerTerms: "Termos de Uso", footerContact: "Contato", footerInstagram: "@cadernodeoracao.app no Instagram", footerTikTok: "@cadernodeoracao.app no TikTok",
+        shareMessage: "Conheça o Caderno de Oração, um aplicativo grátis para organizar sua vida de oração, para Android e iPhone: https://aleeluf.github.io/cadernodeoracao/"
+      },
+      en: {
+        title: "Prayer Journal", description: "Discover Prayer Journal, a free app to organize prayer requests, your spiritual journal, reminders and testimonies.",
+        brandName: "Prayer Journal", navAria: "Main navigation", langAria: "Choose language", videoFallback: "Your browser cannot play this video.", brandAlt: "Prayer Journal", menuFeatures: "Features", menuScreens: "Screenshots", menuMission: "Our mission", menuFaq: "FAQ", menuPrivacy: "Privacy", menuTerms: "Terms", menuContact: "Contact", menuDownload: "Download free",
+        eyebrow: "Faith, care and hope", heroTitle: "Organize your prayer life every day.", heroText: "Add prayer requests, follow answers, record testimonies, save audio, add photos and strengthen your spiritual journey in one app.", freeBadge: "Free for Android and iPhone", androidButton: "Download for Android (Google Play)", iosButton: "Download for iPhone (App Store)", shareButton: "Share with someone", heroImageAlt: "Prayer Journal app banner",
+        stepsTitle: "How it works in 3 steps", stepsSubtitle: "Start your prayer routine in a simple way.", step1: "Download free on Android or iPhone", step2: "Add your prayer requests", step3: "Follow the answers and record testimonies",
+        videoTitle: "See Prayer Journal in action", videoSubtitle: "Watch a short presentation of the app.", videoAlt: "Prayer Journal app presentation video",
+        featuresTitle: "Everything you need to care for your prayer routine", featuresSubtitle: "Simple, complete features designed for personal use, groups, churches and ministries.", feature1Title: "Prayer requests", feature1Text: "Add unlimited requests with a name, phone number, category, photo, audio and notes.", feature2Title: "Spiritual journal", feature2Text: "Record reflections, gratitude, studies and meaningful testimonies from your journey.", feature3Title: "Custom reminders", feature3Text: "Choose the days of the week and the best time to keep your prayer routine.", feature4Title: "Detailed statistics", feature4Text: "Track urgent, answered and ongoing prayer requests, organized by category.", feature5Title: "Backup and export", feature5Text: "Create backups and export information to PDF and Excel whenever you need.", feature6Title: "Multiple languages", feature6Text: "Use the app in Portuguese, English or Spanish and switch instantly.",
+        screensTitle: "Explore the app", screensSubtitle: "A welcoming, organized and easy-to-use interface.", screen1Alt: "Prayer Journal home screen", screen1Caption: "Home screen with the daily devotional", screen2Alt: "Spiritual journal and testimonies", screen2Caption: "Spiritual journal and testimonies", screen3Alt: "Prayer reminders", screen3Caption: "Reminders to pray", screen4Alt: "Prayer request statistics", screen4Caption: "Answered prayer statistics", screen5Alt: "App profile and features", screen5Caption: "Profile and backup",
+        missionImageAlt: "Prayer Journal visual identity", missionEyebrow: "Our mission", missionTitle: "Preserving prayers, stories and testimonies.", missionText1: "We believe an organized prayer life strengthens faith, brings people closer to God and preserves moments that should not be forgotten.", missionText2: "Prayer Journal was created as a simple, welcoming and secure tool to help everyone follow their spiritual journey every day.", missionHighlight: "Pray. Trust. God listens. Miracles happen.",
+        faqTitle: "Frequently asked questions", faqSubtitle: "Quick answers to common questions.", faq1Q: "Is the app free?", faq1A: "Yes. Downloading and using the app are free on Android and iPhone.", faq2Q: "Does the app show ads?", faq2A: "Yes. The app displays ads to help keep it free.", faq3Q: "Do I need to create an account?", faq3A: "No. Just download the app and get started. No registration or login is required; your entries are stored on your device.", faq4Q: "Is my data safe?", faq4A: "Your entries remain on your device and are only exported, shared or backed up when you choose to do so.", faq5Q: "Does the app work offline?", faq5A: "Yes. The main features work offline, including requests, journal, statistics and data organization.", faq6Q: "Can I make a backup?", faq6A: "Yes. The app lets you create a backup and restore your data later.", faq7Q: "Can I export my data?", faq7A: "Yes. You can export information to PDF and Excel directly from the app.", faq8Q: "Which languages are available?", faq8A: "Portuguese, English and Spanish.",
+        ctaTitle: "Download free and take your prayer routine with you.", ctaText: "Prayer Journal was created to help you care for every request with more organization, consistency and faith.", copyright: "© 2026 Alexandre Eluf. All rights reserved.", footerPrivacy: "Privacy Policy", footerTerms: "Terms of Use", footerContact: "Contact", footerInstagram: "@cadernodeoracao.app on Instagram", footerTikTok: "@cadernodeoracao.app on TikTok",
+        shareMessage: "Discover Prayer Journal, a free app to organize your prayer life, for Android and iPhone: https://aleeluf.github.io/cadernodeoracao/"
+      },
+      es: {
+        title: "Cuaderno de Oración", description: "Conoce Cuaderno de Oración, una aplicación gratis para organizar peticiones, diario espiritual, recordatorios y testimonios.",
+        brandName: "Cuaderno de Oración", navAria: "Navegación principal", langAria: "Seleccionar idioma", videoFallback: "Tu navegador no puede reproducir este vídeo.", brandAlt: "Cuaderno de Oración", menuFeatures: "Funciones", menuScreens: "Pantallas", menuMission: "Nuestra misión", menuFaq: "Preguntas", menuPrivacy: "Privacidad", menuTerms: "Términos", menuContact: "Contacto", menuDownload: "Descargar gratis",
+        eyebrow: "Fe, cuidado y esperanza", heroTitle: "Organiza tu vida de oración todos los días.", heroText: "Registra peticiones, sigue las respuestas, guarda testimonios, graba audios, añade fotos y fortalece tu camino espiritual en una sola aplicación.", freeBadge: "Gratis para Android y iPhone", androidButton: "Descargar en Android (Google Play)", iosButton: "Descargar en iPhone (App Store)", shareButton: "Compartir con alguien", heroImageAlt: "Banner de la aplicación Cuaderno de Oración",
+        stepsTitle: "Cómo funciona en 3 pasos", stepsSubtitle: "Empieza tu rutina de oración de forma sencilla.", step1: "Descarga gratis en Android o iPhone", step2: "Registra tus peticiones de oración", step3: "Sigue las respuestas y registra los testimonios",
+        videoTitle: "Conoce Cuaderno de Oración en vídeo", videoSubtitle: "Mira una breve presentación de la aplicación.", videoAlt: "Vídeo de presentación de Cuaderno de Oración",
+        featuresTitle: "Todo lo que necesitas para cuidar tu rutina de oración", featuresSubtitle: "Funciones sencillas y completas, pensadas para uso personal, grupos, iglesias y ministerios.", feature1Title: "Peticiones de oración", feature1Text: "Registra peticiones ilimitadas con nombre, teléfono, categoría, foto, audio y notas.", feature2Title: "Diario espiritual", feature2Text: "Registra reflexiones, gratitud, estudios y testimonios importantes de tu camino.", feature3Title: "Recordatorios personalizados", feature3Text: "Elige los días de la semana y el mejor horario para mantener tu rutina de oración.", feature4Title: "Estadísticas detalladas", feature4Text: "Sigue las peticiones urgentes, respondidas y en oración, organizadas por categoría.", feature5Title: "Copia de seguridad y exportación", feature5Text: "Crea copias de seguridad y exporta información a PDF y Excel cuando lo necesites.", feature6Title: "Varios idiomas", feature6Text: "Usa la aplicación en portugués, inglés o español y cambia de idioma al instante.",
+        screensTitle: "Conoce la aplicación", screensSubtitle: "Una interfaz acogedora, organizada y fácil de usar.", screen1Alt: "Pantalla de inicio de Cuaderno de Oración", screen1Caption: "Pantalla de inicio con el devocional del día", screen2Alt: "Diario espiritual y testimonios", screen2Caption: "Diario espiritual y testimonios", screen3Alt: "Recordatorios de oración", screen3Caption: "Recordatorios para orar", screen4Alt: "Estadísticas de las peticiones de oración", screen4Caption: "Estadísticas de las respuestas", screen5Alt: "Perfil y funciones de la aplicación", screen5Caption: "Perfil y copia de seguridad",
+        missionImageAlt: "Identidad visual de Cuaderno de Oración", missionEyebrow: "Nuestra misión", missionTitle: "Preservar oraciones, historias y testimonios.", missionText1: "Creemos que una vida de oración organizada fortalece la fe, acerca a las personas a Dios y conserva momentos que no deben olvidarse.", missionText2: "Cuaderno de Oración nació como una herramienta sencilla, acogedora y segura para ayudar a cada persona a acompañar su camino espiritual todos los días.", missionHighlight: "Ora. Confía. Dios escucha. Los milagros suceden.",
+        faqTitle: "Preguntas frecuentes", faqSubtitle: "Respuestas rápidas a las principales dudas.", faq1Q: "¿La aplicación es gratis?", faq1A: "Sí. La descarga y el uso son gratuitos para Android y iPhone.", faq2Q: "¿La aplicación muestra anuncios?", faq2A: "Sí. La aplicación muestra anuncios para ayudar a mantenerse gratuita.", faq3Q: "¿Necesito crear una cuenta?", faq3A: "No. Solo tienes que descargarla y empezar. No se necesita registro ni inicio de sesión; tus registros se guardan en el propio dispositivo.", faq4Q: "¿Mis datos están seguros?", faq4A: "Los registros permanecen en el dispositivo y solo se exportan, comparten o guardan en una copia de seguridad cuando tú lo eliges.", faq5Q: "¿La aplicación funciona sin internet?", faq5A: "Sí. Las funciones principales funcionan sin conexión, incluidas las peticiones, el diario, las estadísticas y la organización de datos.", faq6Q: "¿Puedo hacer una copia de seguridad?", faq6A: "Sí. La aplicación permite crear una copia de seguridad y restaurar tus datos más adelante.", faq7Q: "¿Puedo exportar mis datos?", faq7A: "Sí. Puedes exportar información a PDF y Excel directamente desde la aplicación.", faq8Q: "¿Qué idiomas están disponibles?", faq8A: "Portugués, inglés y español.",
+        ctaTitle: "Descárgala gratis y lleva tu rutina de oración contigo.", ctaText: "Cuaderno de Oración fue creado para ayudarte a cuidar cada petición con más organización, constancia y fe.", copyright: "© 2026 Alexandre Eluf. Todos los derechos reservados.", footerPrivacy: "Política de privacidad", footerTerms: "Términos de uso", footerContact: "Contacto", footerInstagram: "@cadernodeoracao.app en Instagram", footerTikTok: "@cadernodeoracao.app en TikTok",
+        shareMessage: "Conoce Cuaderno de Oración, una aplicación gratis para organizar tu vida de oración, para Android y iPhone: https://aleeluf.github.io/cadernodeoracao/"
+      }
+    };
+
+    function detectLanguage() {
+      const saved = localStorage.getItem("caderno-oracao-language");
+      if (saved && translations[saved]) return saved;
+      const browserLanguages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "pt-BR"];
+      for (const candidate of browserLanguages) {
+        const short = String(candidate).toLowerCase().split("-")[0];
+        if (short === "en" || short === "es" || short === "pt") return short;
+      }
+      return "pt";
+    }
+
+    function applyLanguage(language, saveChoice = false) {
+      const lang = translations[language] ? language : "pt";
+      const dictionary = translations[lang];
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+      document.title = dictionary.title;
+      document.querySelector('meta[name="description"]').setAttribute("content", dictionary.description);
+      document.querySelector('meta[property="og:title"]').setAttribute("content", dictionary.title);
+      document.querySelector('meta[property="og:description"]').setAttribute("content", dictionary.description);
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+        if (dictionary[key]) element.textContent = dictionary[key];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+        const key = element.getAttribute("data-i18n-alt");
+        if (dictionary[key]) element.setAttribute("alt", dictionary[key]);
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+        const key = element.getAttribute("data-i18n-aria-label");
+        if (dictionary[key]) element.setAttribute("aria-label", dictionary[key]);
+      });
+      document.querySelectorAll("[data-lang]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+      });
+      const shareUrl = "https://wa.me/?text=" + encodeURIComponent(dictionary.shareMessage);
+      document.getElementById("shareTop").href = shareUrl;
+      document.getElementById("shareBottom").href = shareUrl;
+      if (saveChoice) localStorage.setItem("caderno-oracao-language", lang);
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => applyLanguage(button.dataset.lang, true));
+    });
+    applyLanguage(detectLanguage());
+  </script>
 </body>
 </html>
