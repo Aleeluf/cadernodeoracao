@@ -96,7 +96,6 @@
 
     .nav-links a:hover { color: var(--gold-light); }
 
-    /* ALTERAÇÃO: botão do menu */
     .nav-download {
       display: inline-flex;
       align-items: center;
@@ -181,6 +180,11 @@
       gap: 14px;
     }
 
+    /* CORREÇÃO 1: posição correta ao clicar em Baixar grátis */
+    #downloads {
+      scroll-margin-top: 100px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -201,7 +205,6 @@
 
     .btn-primary:hover { transform: translateY(-2px); }
 
-    /* ALTERAÇÃO: botões das lojas com mesmo tamanho */
     .download-actions .btn {
       flex: 1 1 260px;
       min-width: 0;
@@ -213,7 +216,6 @@
       background: rgba(255,255,255,.04);
     }
 
-    /* ALTERAÇÃO: indicação de gratuidade */
     .download-note {
       display: inline-block;
       margin: 0 0 16px;
@@ -236,11 +238,13 @@
       box-shadow: var(--shadow);
     }
 
+    /* CORREÇÃO 2: mostrar o banner inteiro */
     .hero-card img {
       width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
       border-radius: 20px;
-      aspect-ratio: 1.65 / 1;
-      object-fit: cover;
       background: #0a2442;
     }
 
@@ -328,7 +332,6 @@
       object-fit: cover;
     }
 
-    /* ALTERAÇÃO: legendas das telas */
     .screen-caption {
       padding: 13px 12px 15px;
       color: var(--navy);
@@ -491,7 +494,6 @@
         <a href="contato.html">Contato</a>
       </nav>
 
-      <!-- ALTERAÇÃO: botão de download no menu -->
       <a class="nav-download" href="#downloads">Baixar grátis</a>
     </div>
   </header>
@@ -506,10 +508,8 @@
 
           <p>Cadastre pedidos, acompanhe respostas, registre testemunhos, grave áudios, adicione fotos e fortaleça sua caminhada espiritual em um único aplicativo.</p>
 
-          <!-- ALTERAÇÃO: gratuidade em destaque -->
           <div class="download-note">Grátis para Android e iPhone</div>
 
-          <!-- ALTERAÇÃO: botões com mesmo destaque -->
           <div class="hero-actions download-actions" id="downloads">
             <a class="btn btn-primary"
                href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree"
@@ -591,7 +591,6 @@
           <p>Uma interface acolhedora, organizada e fácil de usar.</p>
         </div>
 
-        <!-- ALTERAÇÃO: cinco telas reais com legendas -->
         <div class="screens">
           <div class="screen">
             <img src="assets/screenshot1.png" alt="Tela inicial do Caderno de Oração" />
@@ -599,8 +598,9 @@
           </div>
 
           <div class="screen">
-            <img src="assets/screenshot2.png" alt="Pedidos de oração" />
-            <div class="screen-caption">Pedidos de oração organizados</div>
+            <!-- CORREÇÃO 3: texto alternativo e legenda -->
+            <img src="assets/screenshot2.png" alt="Diário espiritual e testemunhos" />
+            <div class="screen-caption">Diário espiritual e testemunhos</div>
           </div>
 
           <div class="screen">
@@ -647,8 +647,6 @@
         </div>
 
         <div class="faq">
-
-          <!-- ALTERAÇÃO: novas dúvidas no início do FAQ -->
           <details>
             <summary>O aplicativo é grátis?</summary>
             <p>Sim. O download e o uso são gratuitos para Android e iPhone.</p>
@@ -664,7 +662,6 @@
             <p>Não. É só baixar e começar a usar. Não é necessário cadastro ou login; seus registros ficam armazenados no próprio aparelho.</p>
           </details>
 
-          <!-- Perguntas originais preservadas -->
           <details>
             <summary>Meus dados ficam seguros?</summary>
             <p>Os registros permanecem no aparelho e só são exportados, compartilhados ou salvos em backup quando você escolhe fazer isso.</p>
@@ -695,12 +692,10 @@
 
     <section class="cta">
       <div class="container">
-        <!-- ALTERAÇÃO: gratuidade na chamada final -->
         <h2>Baixe grátis e leve sua rotina de oração com você.</h2>
 
         <p>O Caderno de Oração foi criado para ajudar você a cuidar de cada pedido com mais organização, constância e fé.</p>
 
-        <!-- ALTERAÇÃO: os dois botões com o mesmo destaque -->
         <div class="hero-actions download-actions">
           <a class="btn btn-primary"
              href="https://play.google.com/store/apps/details?id=com.aleeluf.cadernodeoracaofree"
@@ -729,7 +724,6 @@
         <a href="termos.html">Termos de Uso</a>
         <a href="contato.html">Contato</a>
 
-        <!-- ALTERAÇÃO: redes sociais -->
         <a href="https://www.instagram.com/cadernodeoracao.app"
            target="_blank" rel="noopener">
           @cadernodeoracao.app no Instagram
